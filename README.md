@@ -29,6 +29,7 @@ A self-initiated product analysis of Recruit CRM's client-feedback flow, written
   - Clients can update the hiring stages the agency allows and leave remarks.
   - The job owner and collaborators are notified of feedback or stage changes.
   - The recruiter reads remarks in the Candidate Pipeline.
+- The [candidate submission guide](https://help.recruitcrm.io/en/articles/1801407-submit-candidates-to-contacts) documents a manual **Preview List** button in the email workflow. Recruiters can use it to check the candidates and fields the client will see.
 - A customer, Zeren (a London executive search firm), named sharing a shortlist link with clients as a favourite feature because it saves time and shows project progress ([Zeren case study](https://recruitcrm.io/blogs/case_studies/executive-search-firm-zeren-scales-its-team/)).
 - McMahon Careers valued having one integrated platform and a premium candidate portal ([McMahon Careers case study](https://recruitcrm.io/blogs/case_studies/mcmahon-careers-succeeds-with-recruit-craft/)).
 - **Limits of the evidence:** the case studies are the company's own marketing, so they show the positive side only.
@@ -44,20 +45,20 @@ A self-initiated product analysis of Recruit CRM's client-feedback flow, written
 
 ## 5. User stories
 
-### US-1: Warn me before I send a link the client can't use
+### US-1: Warn me before I send a shortlist I haven't previewed
 
-**Evidence:** Help Centre troubleshooting (visibility or shared fields not set).
+**Evidence:** The Help Centre documents the manual preview and troubleshooting for missing visibility or shared fields. Whether the product already warns on send when the preview is skipped has not been verified.
 
-As a recruiter, I want a warning before I share an online candidate link if candidates are hidden or key fields are not shared, so that my client never opens an empty or incomplete page.
+As a recruiter, I want an automatic warning if I try to send an Online Candidate List without previewing it and the client would see no candidates or missing required details. This is a proposed check, not a replacement for **Preview List**.
 
 **Acceptance criteria**
-- Given no candidate on the job is visible to the client, when I click "Submit Candidates", then I see a warning with a link to set visibility.
-- Given the fields shared with the client are empty or missing key details, then the warning lists what is missing.
-- Given I fix the issue or choose "Send anyway", then the link is sent and the choice is logged on the job.
+- If I send without opening **Preview List** and no candidates are visible to the client, show a warning with a way to review candidate visibility.
+- If I send without previewing and a visible candidate lacks a field I've marked as required for sharing, identify what's missing. Don't flag candidates or fields I've intentionally kept private.
+- Let me open **Preview List**, go back to edit, or explicitly choose **Send anyway**. If no issue is found, send without an extra prompt.
 
 **Proposed success metrics** (no real data; to be measured)
-- Share of sent links where the client sees candidate details on the first open.
-- Number of "client cannot see candidates" support tickets.
+- Share of first client opens that show at least one visible candidate.
+- Number of support tickets about clients not seeing candidates. Track time to send as a guardrail.
 
 ### US-2: Let clients pick a rejection reason
 
@@ -78,7 +79,7 @@ As a recruiter, I want clients to choose a reason when they reject a candidate o
 
 | Rank | Story | Why |
 | --- | --- | --- |
-| 1 | US-1: Pre-send warning | Backed by documented pain; small change; protects the first client impression |
+| 1 | US-1: Pre-send warning | Addresses a documented visibility problem; verify whether an automatic check already exists |
 | 2 | US-2: Rejection reasons | Valuable learning for recruiters, but unverified and needs agency setup |
 
 ## 7. Other ideas (unverified, may already exist)
@@ -93,10 +94,11 @@ Check each against the product before turning it into a story.
 
 - Test US-2 with 3–5 recruiters and ask how they record client rejection reasons today.
 - Check the product (free trial) to confirm that structured reasons do not already exist.
-- Draft a one-page spec for US-1: edge cases, copy for the warning, and the metric to track.
+- For US-1, first verify the current send flow with sample data: a complete shortlist, no visible candidates, and a visible candidate missing a required shared field. Then draft the warning and its success metric if a gap remains.
 
 ## 9. Sources
 
+- [Submit candidates to contacts (Recruit CRM Help Centre)](https://help.recruitcrm.io/en/articles/1801407-submit-candidates-to-contacts)
 - [Receiving feedback from clients through the Online Candidate link (Recruit CRM Help Centre)](https://help.recruitcrm.io/en/articles/1466788-receiving-feedback-from-clients-through-the-online-candidate-link)
 - [How Executive Search Firm Zeren Scales its Team by 1100% (Recruit CRM case study)](https://recruitcrm.io/blogs/case_studies/executive-search-firm-zeren-scales-its-team/)
 - [McMahon Careers outperformed competitors with Recruit Craft (Recruit CRM case study)](https://recruitcrm.io/blogs/case_studies/mcmahon-careers-succeeds-with-recruit-craft/)
