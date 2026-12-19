@@ -23,25 +23,22 @@ A self-initiated product analysis of Recruit CRM's client-feedback flow, written
 
 ## 3. What already exists (research findings)
 
-- Recruit CRM serves 2,000+ executive search and recruitment firms across 100+ countries (per its job posting).
 - The **Online Candidate Link** lets a recruiter share chosen candidates with a client. Per the [Help Centre article](https://help.recruitcrm.io/en/articles/1466788-receiving-feedback-from-clients-through-the-online-candidate-link):
   - Clients can review candidates in list or Kanban view.
   - Clients can update the hiring stages the agency allows and leave remarks.
   - The job owner and collaborators are notified of feedback or stage changes.
   - The recruiter reads remarks in the Candidate Pipeline.
-- The [candidate submission guide](https://help.recruitcrm.io/en/articles/1801407-submit-candidates-to-contacts) documents a manual **Preview List** button in the email workflow. Recruiters can use it to check the candidates and fields the client will see.
-- A customer, Zeren (a London executive search firm), named sharing a shortlist link with clients as a favourite feature because it saves time and shows project progress ([Zeren case study](https://recruitcrm.io/blogs/case_studies/executive-search-firm-zeren-scales-its-team/)).
-- McMahon Careers valued having one integrated platform and a premium candidate portal ([McMahon Careers case study](https://recruitcrm.io/blogs/case_studies/mcmahon-careers-succeeds-with-recruit-craft/)).
-- **Limits of the evidence:** the case studies are the company's own marketing, so they show the positive side only.
+- The [candidate submission guide](https://help.recruitcrm.io/en/articles/15500692-submit-candidates-to-contacts-new-ui) documents a manual **Preview List** button in the email workflow. Recruiters can use it to check the candidates and fields the client will see.
+- Recruit CRM's [customer case-study roundup](https://recruitcrm.io/blogs/recruit-crm-case-studies/) reports that sharing shortlist links helped Zeren save time and keep clients informed.
+- **Limits of the evidence:** the customer story is vendor-published and does not establish how often other customers have the same experience.
 
 **Conclusion:** the basic "share a shortlist and get client feedback" flow exists. New stories must target gaps inside that flow, not the flow itself.
 
 ## 4. Where the gaps might be
 
-- The Help Centre troubleshooting section lists two common problems:
-  - A client cannot see candidate details because visibility or shared fields are not set.
-  - Someone who is not the job owner or a collaborator gets no notifications.
-- The article mentions only free-text remarks, not structured rejection reasons.
+- The Help Centre lists candidate visibility and shared-field settings as possible reasons a client cannot view candidate details.
+- If a recruiter misses a notification, documented possibilities include no feedback being submitted or the recruiter not being a job owner or collaborator.
+- The public guide documents remarks but does not establish whether the current product offers structured rejection reasons in this workflow.
 
 ## 5. User stories
 
@@ -62,14 +59,14 @@ As a recruiter, I want an automatic warning if I try to send an Online Candidate
 
 ### US-2: Let clients pick a rejection reason
 
-**Evidence:** none yet. This is a hypothesis, because the article mentions only free-text remarks.
+**Evidence:** the public guide documents remarks. Whether this workflow already offers structured rejection reasons has not been verified.
 
 As a recruiter, I want clients to choose a reason when they reject a candidate on the link, so that I can spot patterns such as "salary too high" and improve my next shortlist.
 
 **Acceptance criteria**
-- Given a client moves a candidate to a rejected stage, when they save, then they choose a reason from a list my agency sets, with an optional remark.
+- When a client moves a candidate to a rejection stage, offer reasons configured by the agency and an optional free-text remark.
 - Given reasons are collected, when I open the job, then I see a count of rejections by reason.
-- Given the agency has not made the reason compulsory, then a client who skips it can still save the stage change.
+- Only require a reason to save the stage change if the agency has enabled that requirement.
 
 **Proposed success metrics**
 - Share of rejections that carry a reason.
@@ -93,12 +90,11 @@ Check each against the product before turning it into a story.
 ## 8. What I would do next
 
 - Test US-2 with 3–5 recruiters and ask how they record client rejection reasons today.
-- Check the product (free trial) to confirm that structured reasons do not already exist.
+- Check the current product to see whether structured reasons are already available in the client-facing shortlist.
 - For US-1, first verify the current send flow with sample data: a complete shortlist, no visible candidates, and a visible candidate missing a required shared field. Then draft the warning and its success metric if a gap remains.
 
 ## 9. Sources
 
-- [Submit candidates to contacts (Recruit CRM Help Centre)](https://help.recruitcrm.io/en/articles/1801407-submit-candidates-to-contacts)
+- [Submit candidates to contacts (New UI; Recruit CRM Help Centre)](https://help.recruitcrm.io/en/articles/15500692-submit-candidates-to-contacts-new-ui)
 - [Receiving feedback from clients through the Online Candidate link (Recruit CRM Help Centre)](https://help.recruitcrm.io/en/articles/1466788-receiving-feedback-from-clients-through-the-online-candidate-link)
-- [How Executive Search Firm Zeren Scales its Team by 1100% (Recruit CRM case study)](https://recruitcrm.io/blogs/case_studies/executive-search-firm-zeren-scales-its-team/)
-- [McMahon Careers outperformed competitors with Recruit Craft (Recruit CRM case study)](https://recruitcrm.io/blogs/case_studies/mcmahon-careers-succeeds-with-recruit-craft/)
+- [Recruit CRM customer case-study roundup (Zeren section)](https://recruitcrm.io/blogs/recruit-crm-case-studies/)
